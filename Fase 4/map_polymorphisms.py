@@ -129,6 +129,36 @@ def map_polymorphisms_all(file_path, ref_id):
             freq = Counter(aa_list)
             freq_str = ', '.join([color_aa_freq(aa, 100*count/total) for aa, count in freq.most_common()])
             print(f'Posição {pos}: {freq_str}')
+    # Legenda dos nomes dos aminoácidos
+    print('\nLegenda das classes de aminoácidos:')
+    # Dicionário de nomes completos
+    aa_names = {
+        'A': 'Alanina', 'V': 'Valina', 'L': 'Leucina', 'I': 'Isoleucina', 'M': 'Metionina', 'F': 'Fenilalanina', 'W': 'Triptofano', 'P': 'Prolina', 'G': 'Glicina',
+        'S': 'Serina', 'T': 'Treonina', 'C': 'Cisteína', 'N': 'Asparagina', 'Q': 'Glutamina', 'Y': 'Tirosina',
+        'D': 'Ácido Aspártico', 'E': 'Ácido Glutâmico',
+        'K': 'Lisina', 'R': 'Arginina', 'H': 'Histidina',
+        '-': 'Gap', 'X': 'Desconhecido', 'B': 'Asp ou Asn', 'Z': 'Glu ou Gln', 'J': 'Leu ou Ile', 'U': 'Selenocisteína', 'O': 'Pyrrolysina'
+    }
+    # Apolares
+    apolares = ['A', 'V', 'L', 'I', 'M', 'F', 'W', 'P', 'G']
+    print(colored('Apolares:', 'green', attrs=['bold']), end=' ')
+    print(' '.join([colored(f'{aa} ({aa_names[aa]})', 'green', attrs=['bold']) for aa in apolares]))
+    # Polares
+    polares = ['S', 'T', 'C', 'N', 'Q', 'Y']
+    print(colored('Polares:', 'blue', attrs=['bold']), end=' ')
+    print(' '.join([colored(f'{aa} ({aa_names[aa]})', 'blue', attrs=['bold']) for aa in polares]))
+    # Ácidos
+    acidos = ['D', 'E']
+    print(colored('Ácidos:', 'red', attrs=['bold']), end=' ')
+    print(' '.join([colored(f'{aa} ({aa_names[aa]})', 'red', attrs=['bold']) for aa in acidos]))
+    # Básicos
+    basicos = ['K', 'R', 'H']
+    print(colored('Básicos:', 'magenta', attrs=['bold']), end=' ')
+    print(' '.join([colored(f'{aa} ({aa_names[aa]})', 'magenta', attrs=['bold']) for aa in basicos]))
+    # Outros/gap
+    outros = ['-', 'X', 'B', 'Z', 'J', 'U', 'O']
+    print(colored('Outros/gap:', 'grey', attrs=['bold']), end=' ')
+    print(' '.join([colored(f'{aa} ({aa_names[aa]})', 'grey', attrs=['bold']) for aa in outros]))
 
 if __name__ == '__main__':
     map_polymorphisms_all(aln_file, ref_id)
