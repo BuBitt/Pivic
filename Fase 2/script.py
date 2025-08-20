@@ -1,3 +1,4 @@
+import subprocess
 import requests
 from Bio import Entrez, SeqIO, AlignIO
 from subprocess import run
